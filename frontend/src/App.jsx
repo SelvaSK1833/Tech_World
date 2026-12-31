@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Producting_routes } from './Producting_routes';
 
 import Sign_in from "./pages/signin";
@@ -6,7 +6,7 @@ import Dashboard from './pages/dashboard';
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<Sign_in />} />
         <Route element={<Producting_routes />}>
@@ -14,7 +14,7 @@ function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
