@@ -1,0 +1,414 @@
+/* ========================================================
+   TECH WORLD - ATTENDANCE DETAILS CALENDAR (AttendanceDetails.jsx)
+   Brand Colors: Dark Forest Green (#064E3B), Sand Gold (#FAE6C0), Mint (#ecfdf5)
+   ======================================================== */
+
+.ad-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 60px);
+    max-height: calc(100vh - 60px);
+    overflow: hidden;
+    gap: 14px;
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ad-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ad-title-group h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #064E3B;
+}
+
+.ad-title-group p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #064E3B;
+    opacity: 0.85;
+}
+
+.ad-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ad-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #064E3B;
+    background: #ecfdf5;
+    border: 1px solid #064E3B;
+    padding: 4px 9px;
+    border-radius: 20px;
+}
+
+.ad-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(6, 78, 59, 0.35);
+}
+
+.ad-dot.green {
+    background: #86efac;
+}
+
+.ad-dot.orange {
+    background: #fdba74;
+}
+
+.ad-dot.red {
+    background: #fca5a5;
+}
+
+.ad-dot.holiday {
+    background: #a7f3d0;
+}
+
+/* FIXED OUTER PANEL WITH INNER SCROLL */
+.ad-panel {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: #FAE6C0;
+    border: 2px solid #064E3B;
+    border-radius: 12px;
+    box-shadow: 0 0 4px #064E3B;
+    padding: 18px 20px;
+    overflow-y: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ad-panel::-webkit-scrollbar {
+    display: none;
+}
+
+/* DAILY LOGIN & LOGOUT CARD */
+.ad-daily-card {
+    flex-shrink: 0;
+    background: #ecfdf5;
+    border: 1.5px solid #064E3B;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ad-daily-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(6, 78, 59, 0.2);
+}
+
+.ad-daily-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #064E3B;
+}
+
+.ad-daily-pill {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ad-daily-pill.not-signed {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.ad-daily-pill.signed-in {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #38bdf8;
+}
+
+.ad-daily-pill.signed-out {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #10b981;
+}
+
+.ad-daily-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 560px) {
+    .ad-daily-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ad-daily-stat {
+    background: #FAE6C0;
+    border: 1px solid #064E3B;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #064E3B;
+}
+
+.ad-daily-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.ad-daily-val {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* CALENDAR NAVIGATION BAR */
+.ad-nav-bar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ecfdf5;
+    border: 1.5px solid #064E3B;
+    border-radius: 10px;
+    padding: 10px 16px;
+}
+
+.ad-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 1px solid #064E3B;
+    color: #064E3B;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ad-nav-btn:hover {
+    background: #064E3B;
+    color: #FAE6C0;
+}
+
+.ad-month-heading {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #064E3B;
+}
+
+/* 7-COLUMN CALENDAR GRID */
+.ad-calendar-wrap {
+    flex-shrink: 0;
+    border: 1.5px solid #064E3B;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    min-width: 680px;
+}
+
+.ad-weekdays-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #064E3B;
+    color: #FAE6C0;
+}
+
+.ad-weekday-cell {
+    padding: 9px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    border-right: 1px solid rgba(250, 230, 192, 0.2);
+}
+
+.ad-weekday-cell:last-child {
+    border-right: none;
+}
+
+.ad-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.ad-day-cell {
+    min-height: 86px;
+    padding: 8px 10px;
+    border-right: 1px solid rgba(6, 78, 59, 0.22);
+    border-bottom: 1px solid rgba(6, 78, 59, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+}
+
+.ad-day-cell:nth-child(7n) {
+    border-right: none;
+}
+
+.ad-day-cell:hover {
+    filter: brightness(0.97);
+}
+
+.ad-day-cell.selected {
+    outline: 2.5px solid #064E3B;
+    outline-offset: -2.5px;
+    z-index: 2;
+}
+
+/* DAY CELL STATUS COLORS */
+.ad-day-cell.other-month {
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: default;
+}
+
+.ad-day-cell.present-full {
+    background: #dcfce7;
+    color: #065f46;
+}
+
+.ad-day-cell.present-short {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.ad-day-cell.leave-absent {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.ad-day-cell.holiday {
+    background: #ecfdf5;
+    color: #064E3B;
+}
+
+.ad-day-cell.weekend {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.ad-day-cell.future {
+    background: #ffffff;
+    color: #064E3B;
+}
+
+.ad-day-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ad-day-num {
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.ad-day-num.today-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #064E3B;
+    color: #FAE6C0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ad-day-icon {
+    opacity: 0.78;
+    display: flex;
+    align-items: center;
+}
+
+.ad-day-center {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.ad-day-bottom {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 10.5px;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* SELECTED DAY DETAILS STRIP */
+.ad-selected-strip {
+    flex-shrink: 0;
+    background: #ecfdf5;
+    border: 1.5px solid #064E3B;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #064E3B;
+    font-size: 12.5px;
+}
+
+.ad-selected-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
