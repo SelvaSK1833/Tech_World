@@ -107,14 +107,21 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_METHODS = [
     'DELETE',
     'GET',
+    'OPTIONS',
     'PATCH',
     'POST',
     'PUT',
 ]
 CORS_ALLOW_HEADERS = ["*"]
-CSRF_TRUSTED_ORIGINS = [" http://localhost:5173/"]
-CORS_ALLOWED_ORIGINS = ["http://localhost:5173"]
 
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "https://*.up.railway.app",
+]
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+]
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
