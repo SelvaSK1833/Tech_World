@@ -14,8 +14,9 @@ import {
     FiSave,
 } from "react-icons/fi";
 import "../CSS/YourInformation.css";
+import { API_BASE_URL } from "../config/api";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = API_BASE_URL;
 
 const SECTIONS = [
     { id: "personal-section", label: "Personal Details", icon: FiUser },

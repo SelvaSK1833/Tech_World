@@ -5,6 +5,7 @@ import Logo1 from "../assets/Logo Image/TW Logo.png";
 import Logo2 from "../assets/Logo Image/TW Text.png";
 import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config/api";
 
 export default function Sign_in() {
     const navigate = useNavigate();
@@ -42,7 +43,7 @@ export default function Sign_in() {
         setLoading(true);
 
         try {
-            const response = await axios.post("http://127.0.0.1:8000/employee/login/", {
+            const response = await axios.post(`${API_BASE_URL}/employee/login/`, {
                 email: email.trim(),
                 password: password,
             });
@@ -96,7 +97,7 @@ export default function Sign_in() {
         setChangeLoading(true);
 
         try {
-            const response = await axios.post("http://127.0.0.1:8000/employee/change-password/", {
+            const response = await axios.post(`${API_BASE_URL}/employee/change-password/`, {
                 email: pendingEmail,
                 current_password: pwdForm.current_password,
                 new_password: pwdForm.new_password,

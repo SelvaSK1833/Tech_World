@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 import {
     FiSearch,
     FiRefreshCw,
@@ -144,7 +145,7 @@ const EmployeeDetails = () => {
                 payload.append("emp_profile_picture", profileFile);
             }
 
-            await axios.post("http://127.0.0.1:8000/employees/", payload, {
+            await axios.post(`${API_BASE_URL}/employees/`, payload, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                 },
@@ -198,7 +199,7 @@ const EmployeeDetails = () => {
                 payload.append("emp_profile_picture", editProfileFile);
             }
 
-            await axios.put(`http://127.0.0.1:8000/employees/${editingEmpId}/`, payload, {
+            await axios.put(`${API_BASE_URL}/employees/${editingEmpId}/`, payload, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                 },
@@ -232,11 +233,11 @@ const EmployeeDetails = () => {
         setLoading(true);
         setError(null);
         try {
-            const response = await axios.get("http://127.0.0.1:8000/employees/");
+            const response = await axios.get(`${API_BASE_URL}/employees/`);
             setEmployees(Array.isArray(response.data) ? response.data : []);
         } catch (err) {
             console.error("Failed to fetch employee details:", err);
-            setError("Could not connect to the backend API (http://127.0.0.1:8000/employees/). Please ensure the Django server is running.");
+            setError(`Could not connect to the backend API (${API_BASE_URL}/employees/). Please ensure the Django server is running.`);
         } finally {
             setLoading(false);
         }
@@ -251,7 +252,7 @@ const EmployeeDetails = () => {
         if (path.startsWith("http://") || path.startsWith("https://")) {
             return path;
         }
-        return `http://127.0.0.1:8000${path.startsWith("/") ? "" : "/"}${path}`;
+        return `${API_BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
     };
 
     const filteredEmployees = employees

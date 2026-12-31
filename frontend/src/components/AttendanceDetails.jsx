@@ -2,9 +2,10 @@ import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import { FiChevronLeft, FiChevronRight, FiClock, FiUmbrella, FiCalendar } from "react-icons/fi";
 import "../CSS/AttendanceDetails.css";
+import { API_BASE_URL } from "../config/api";
 
-const ATTENDANCE_API = "http://127.0.0.1:8000/attendance/";
-const HOLIDAYS_API = "http://127.0.0.1:8000/holidays/";
+const ATTENDANCE_API = `${API_BASE_URL}/attendance/`;
+const HOLIDAYS_API = `${API_BASE_URL}/holidays/`;
 
 const MONTH_NAMES = [
     "January", "February", "March", "April", "May", "June",

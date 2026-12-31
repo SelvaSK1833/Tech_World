@@ -2,9 +2,10 @@ import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import { FiSend, FiPaperclip, FiCheckCircle, FiAlertCircle, FiX } from "react-icons/fi";
 import "../CSS/Tasks.css";
+import { API_BASE_URL } from "../config/api";
 
-const TASKS_API = "http://127.0.0.1:8000/tasks/";
-const EMPLOYEES_API = "http://127.0.0.1:8000/employees/";
+const TASKS_API = `${API_BASE_URL}/tasks/`;
+const EMPLOYEES_API = `${API_BASE_URL}/employees/`;
 
 const isDepartmentMatch = (deptA, deptB) => {
     if (!deptA || !deptB) return false;

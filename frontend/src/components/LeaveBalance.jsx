@@ -2,11 +2,12 @@ import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import { FiDownload, FiX, FiPlus, FiUsers, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
 import "../CSS/LeaveBalance.css";
+import { API_BASE_URL } from "../config/api";
 
-const LEAVE_BALANCES_API = "http://127.0.0.1:8000/leave-balances/";
-const LEAVE_BALANCE_GRANT_API = "http://127.0.0.1:8000/leave-balances/grant/";
-const LEAVES_API = "http://127.0.0.1:8000/leaves/";
-const EMPLOYEES_API = "http://127.0.0.1:8000/employees/";
+const LEAVE_BALANCES_API = `${API_BASE_URL}/leave-balances/`;
+const LEAVE_BALANCE_GRANT_API = `${API_BASE_URL}/leave-balances/grant/`;
+const LEAVES_API = `${API_BASE_URL}/leaves/`;
+const EMPLOYEES_API = `${API_BASE_URL}/employees/`;
 
 const LEAVE_TYPES = [
     "Loss Of Pay",

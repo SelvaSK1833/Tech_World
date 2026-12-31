@@ -13,15 +13,16 @@ import {
     FiLogOut,
 } from "react-icons/fi";
 import "../CSS/DashboardHome.css";
+import { API_BASE_URL } from "../config/api";
 
-const TICKETS_API = "http://127.0.0.1:8000/tickets/";
-const LEAVES_API = "http://127.0.0.1:8000/leaves/";
-const TASKS_API = "http://127.0.0.1:8000/tasks/";
-const HOLIDAYS_API = "http://127.0.0.1:8000/holidays/";
-const EMPLOYEES_API = "http://127.0.0.1:8000/employees/";
-const ATTENDANCE_API = "http://127.0.0.1:8000/attendance/";
-const ATTENDANCE_SIGNIN_API = "http://127.0.0.1:8000/attendance/signin/";
-const ATTENDANCE_SIGNOUT_API = "http://127.0.0.1:8000/attendance/signout/";
+const TICKETS_API = `${API_BASE_URL}/tickets/`;
+const LEAVES_API = `${API_BASE_URL}/leaves/`;
+const TASKS_API = `${API_BASE_URL}/tasks/`;
+const HOLIDAYS_API = `${API_BASE_URL}/holidays/`;
+const EMPLOYEES_API = `${API_BASE_URL}/employees/`;
+const ATTENDANCE_API = `${API_BASE_URL}/attendance/`;
+const ATTENDANCE_SIGNIN_API = `${API_BASE_URL}/attendance/signin/`;
+const ATTENDANCE_SIGNOUT_API = `${API_BASE_URL}/attendance/signout/`;
 
 const MONTH_SHORT = [
     "JAN", "FEB", "MAR", "APR", "MAY", "JUN",

@@ -13,9 +13,10 @@ import {
     FiFilter,
 } from "react-icons/fi";
 import "../CSS/EmployeeLog.css";
+import { API_BASE_URL } from "../config/api";
 
-const EMPLOYEES_API = "http://127.0.0.1:8000/employees/";
-const ATTENDANCE_API = "http://127.0.0.1:8000/attendance/";
+const EMPLOYEES_API = `${API_BASE_URL}/employees/`;
+const ATTENDANCE_API = `${API_BASE_URL}/attendance/`;
 
 const isDepartmentMatch = (deptA, deptB) => {
     if (!deptA || !deptB) return false;

@@ -11,6 +11,7 @@ import {
     FiExternalLink,
 } from "react-icons/fi";
 import "../CSS/accountdetails.css";
+import { API_BASE_URL } from "../config/api";
 
 const AccountDetails = () => {
     const [records, setRecords] = useState([]);
@@ -29,7 +30,7 @@ const AccountDetails = () => {
         setLoading(true);
         setError(null);
         try {
-            const response = await axios.get("http://127.0.0.1:8000/employee-account-details/");
+            const response = await axios.get(`${API_BASE_URL}/employee-account-details/`);
             setRecords(Array.isArray(response.data) ? response.data : []);
         } catch (err) {
             console.error("Failed to fetch account details:", err);
@@ -95,7 +96,7 @@ const AccountDetails = () => {
             });
 
             await axios.put(
-                `http://127.0.0.1:8000/employee-account-details/${editingRecord.id}/`,
+                `${API_BASE_URL}/employee-account-details/${editingRecord.id}/`,
                 payload,
                 {
                     headers: { "Content-Type": "multipart/form-data" },
@@ -119,7 +120,7 @@ const AccountDetails = () => {
         if (path.startsWith("http://") || path.startsWith("https://")) {
             return path;
         }
-        return `http://127.0.0.1:8000${path.startsWith("/") ? "" : "/"}${path}`;
+        return `${API_BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
     };
 
     const filtered = records.filter((r) => {

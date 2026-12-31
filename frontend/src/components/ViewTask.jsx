@@ -14,8 +14,9 @@ import {
     FiFilter,
 } from "react-icons/fi";
 import "../CSS/Tasks.css";
+import { API_BASE_URL } from "../config/api";
 
-const TASKS_API = "http://127.0.0.1:8000/tasks/";
+const TASKS_API = `${API_BASE_URL}/tasks/`;
 
 const ViewTask = ({ loggedInUser }) => {
     const empId = loggedInUser?.emp_id || (loggedInUser?.id ? `TW${String(loggedInUser.id).padStart(4, "0")}` : "TW0001");
@@ -90,7 +91,7 @@ const ViewTask = ({ loggedInUser }) => {
         const raw = t?.attachment_url || t?.attachment;
         if (!raw || typeof raw !== "string") return null;
         if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
-        return `http://127.0.0.1:8000${raw.startsWith("/") ? "" : "/"}${raw}`;
+        return `${API_BASE_URL}${raw.startsWith("/") ? "" : "/"}${raw}`;
     };
 
     const formatDate = (isoStr) => {

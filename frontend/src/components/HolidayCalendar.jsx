@@ -2,8 +2,9 @@ import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import { FiPlus, FiTrash2, FiX } from "react-icons/fi";
 import "../CSS/HolidayCalendar.css";
+import { API_BASE_URL } from "../config/api";
 
-const HOLIDAYS_API = "http://127.0.0.1:8000/holidays/";
+const HOLIDAYS_API = `${API_BASE_URL}/holidays/`;
 
 const MONTH_SHORT = [
     "JAN", "FEB", "MAR", "APR", "MAY", "JUN",

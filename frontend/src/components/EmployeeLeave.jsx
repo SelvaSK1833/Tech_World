@@ -15,10 +15,11 @@ import {
     FiExternalLink,
 } from "react-icons/fi";
 import "../CSS/EmployeeLog.css";
+import { API_BASE_URL } from "../config/api";
 
-const EMPLOYEES_API = "http://127.0.0.1:8000/employees/";
-const LEAVES_API = "http://127.0.0.1:8000/leaves/";
-const LEAVE_BALANCES_API = "http://127.0.0.1:8000/leave-balances/";
+const EMPLOYEES_API = `${API_BASE_URL}/employees/`;
+const LEAVES_API = `${API_BASE_URL}/leaves/`;
+const LEAVE_BALANCES_API = `${API_BASE_URL}/leave-balances/`;
 
 const MONTH_NAMES = [
     "January", "February", "March", "April", "May", "June",
@@ -329,7 +330,7 @@ const EmployeeLeave = ({ loggedInUser }) => {
         const raw = lv?.attachment_url || lv?.attachment;
         if (!raw || typeof raw !== "string") return null;
         if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
-        return `http://127.0.0.1:8000${raw.startsWith("/") ? "" : "/"}${raw}`;
+        return `${API_BASE_URL}${raw.startsWith("/") ? "" : "/"}${raw}`;
     };
 
     return (

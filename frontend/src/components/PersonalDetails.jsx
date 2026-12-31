@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 import {
     FiSearch,
     FiRefreshCw,
@@ -36,7 +37,7 @@ const PersonalDetails = () => {
         setLoading(true);
         setError(null);
         try {
-            const response = await axios.get("http://127.0.0.1:8000/employee-personal-details/");
+            const response = await axios.get(`${API_BASE_URL}/employee-personal-details/`);
             setRecords(Array.isArray(response.data) ? response.data : []);
         } catch (err) {
             console.error("Failed to fetch personal details:", err);
@@ -92,7 +93,7 @@ const PersonalDetails = () => {
         setSaving(true);
         try {
             await axios.put(
-                `http://127.0.0.1:8000/employee-personal-details/${editingRecord.id}/`,
+                `${API_BASE_URL}/employee-personal-details/${editingRecord.id}/`,
                 {
                     ...formData,
                     is_submitted: formData.is_submitted !== undefined ? formData.is_submitted : true,

@@ -13,6 +13,7 @@ import {
     FiPhone,
 } from "react-icons/fi";
 import "../CSS/userspanel.css";
+import { API_BASE_URL } from "../config/api";
 
 const UsersPanel = () => {
     const [users, setUsers] = useState([]);
@@ -27,7 +28,7 @@ const UsersPanel = () => {
         setLoading(true);
         setError(null);
         try {
-            const response = await axios.get("http://127.0.0.1:8000/employee-logins/");
+            const response = await axios.get(`${API_BASE_URL}/employee-logins/`);
             setUsers(Array.isArray(response.data) ? response.data : []);
         } catch (err) {
             console.error("Failed to fetch employee logins:", err);
@@ -57,7 +58,7 @@ const UsersPanel = () => {
         setActionMessage(null);
         try {
             const response = await axios.post(
-                `http://127.0.0.1:8000/employee-logins/${resetTarget.id}/reset-password/`
+                `${API_BASE_URL}/employee-logins/${resetTarget.id}/reset-password/`
             );
             setActionMessage({
                 type: "success",
@@ -81,7 +82,7 @@ const UsersPanel = () => {
         if (path.startsWith("http://") || path.startsWith("https://")) {
             return path;
         }
-        return `http://127.0.0.1:8000${path.startsWith("/") ? "" : "/"}${path}`;
+        return `${API_BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
     };
 
     const filteredUsers = users.filter((u) => {

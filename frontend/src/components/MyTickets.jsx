@@ -17,8 +17,9 @@ import {
     FiLock,
 } from "react-icons/fi";
 import "../CSS/MyTickets.css";
+import { API_BASE_URL } from "../config/api";
 
-const TICKETS_API = "http://127.0.0.1:8000/tickets/";
+const TICKETS_API = `${API_BASE_URL}/tickets/`;
 
 const DEPT_NAMES = {
     IT: "IT Support",
@@ -94,7 +95,7 @@ const MyTickets = ({ loggedInUser, onRaiseNewTicket }) => {
         }
         if (typeof raw === "string") {
             const cleanPath = raw.startsWith("/") ? raw : `/${raw}`;
-            return `http://127.0.0.1:8000${cleanPath}`;
+            return `${API_BASE_URL}${cleanPath}`;
         }
         return null;
     };

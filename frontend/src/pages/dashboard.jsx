@@ -16,6 +16,7 @@ import {
 } from "react-icons/fi";
 
 import "../CSS/dashboard.css";
+import { API_BASE_URL } from "../config/api";
 import UsersPanel from "../components/UsersPanel";
 import EmployeeDetails from "../components/EmployeeDetails";
 import PersonalDetails from "../components/PersonalDetails";
@@ -75,7 +76,7 @@ const Dashboard = () => {
         if (path.startsWith("http://") || path.startsWith("https://")) {
             return path;
         }
-        return `http://127.0.0.1:8000${path.startsWith("/") ? "" : "/"}${path}`;
+        return `${API_BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
     };
 
     const userProfilePic = loggedInUser?.emp_profile || loggedInUser?.emp_profile_picture;
