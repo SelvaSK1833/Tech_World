@@ -121,8 +121,8 @@ CSRF_TRUSTED_ORIGINS = [
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://natural-art-production-3092b5f7.up.railway.app",
 ]
-
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
